@@ -429,6 +429,32 @@
   .result-section.blend .section-label { color: var(--coral); }
   .result-section.blend .section-content + .section-content { margin-top: 12px; }
 
+  .result-section.try { border-left-color: var(--navy); }
+  .result-section.try .section-label { color: var(--navy); }
+  .try-list { list-style: none; margin: 0; padding: 0; }
+  .try-list li {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--navy);
+    padding-left: 22px;
+    position: relative;
+  }
+  .try-list li + li { margin-top: 14px; }
+  .try-list li::before { content: ''; position: absolute; left: 0; top: 0.68em; width: 8px; height: 8px; border-radius: 50%; background: var(--coral); }
+  .try-list li strong { font-weight: 600; }
+  .voice {
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--navy-light);
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+  }
+  .voice span { display: block; font-style: normal; font-family: 'Inter', sans-serif; font-size: 0.75rem; letter-spacing: 0.06em; margin-top: 6px; }
+
   .result-tagline {
     font-family: 'Fraunces', Georgia, serif;
     font-size: 1.15rem;
@@ -655,11 +681,11 @@
     <section class="intro" id="intro">
       <div class="eyebrow">A research-grounded quiz</div>
       <h1>Mentor Behavior <em>Type Indicator</em></h1>
-      <p class="subtitle">A profile of how you respond to your mentee's emotions</p>
+      <p class="subtitle">A profile of how you respond to your mentee’s emotions</p>
 
       <div class="intro-card">
         <h3>How it works</h3>
-        <p>Six short scenarios. Each one asks what you'd say or do in a real moment with your mentee. Your answers map onto two dimensions of how mentors handle emotion.</p>
+        <p>Nine short scenarios. Each one asks what you’d say or do in a real moment with your mentee. Your answers map onto two dimensions of how mentors handle emotion.</p>
         <div class="axes">
           <div class="axis">
             <strong>How you read</strong>
@@ -670,7 +696,7 @@
             Validator (V) ↔ Solver (S)
           </div>
         </div>
-        <p style="margin-top: 16px;">At the end you'll get a two-letter type and learn how it connects to findings from the Mentoring Moments Study, a study of how mentors respond to young people's emotions.</p>
+        <p style="margin-top: 16px;">At the end you’ll get a two-letter type and learn how it connects to findings from the Mentoring Moments Study, a study of how mentors respond to young people’s emotions.</p>
       </div>
 
       <button class="start-btn" onclick="startQuiz()">Begin</button>
@@ -686,7 +712,7 @@
     <section class="quiz" id="quiz">
       <div class="progress-wrap">
         <div class="progress-info">
-          <span class="progress-num">Question <span id="qNum">1</span> of 6</span>
+          <span class="progress-num">Question <span id="qNum">1</span> of <span id="qTotal">9</span></span>
           <span class="progress-num" id="qPercent">17%</span>
         </div>
         <div class="progress-bar">
@@ -702,7 +728,7 @@
 
       <div class="nav">
         <button class="back-btn" id="backBtn" onclick="goBack()">← Back</button>
-        <span style="font-family: 'Fraunces', Georgia, serif; font-style: italic; color: var(--navy-light); font-size: 0.85rem;" id="hint">Pick the one closest to what you'd actually do</span>
+        <span style="font-family: 'Fraunces', Georgia, serif; font-style: italic; color: var(--navy-light); font-size: 0.85rem;" id="hint">Pick the one closest to what you’d actually do</span>
       </div>
     </section>
 
@@ -756,6 +782,11 @@
         <p class="section-content" id="blendTip"></p>
       </div>
 
+      <div class="result-section watch" id="steadySection" style="display: none;">
+        <div class="section-label">Staying steady</div>
+        <p class="section-content" id="steadyNote"></p>
+      </div>
+
       <div class="result-section">
         <div class="section-label">Your strength</div>
         <p class="section-content" id="resultStrength"></p>
@@ -766,9 +797,24 @@
         <p class="section-content" id="resultGrowth"></p>
       </div>
 
+      <div class="result-section try">
+        <div class="section-label">Try this next time</div>
+        <ul class="try-list" id="resultTry"></ul>
+        <p class="voice" id="resultVoice"></p>
+      </div>
+
       <div class="result-section research">
         <div class="section-label">From the research</div>
         <p class="section-content" id="resultResearch"></p>
+      </div>
+
+      <div class="result-section">
+        <div class="section-label">For every mentor</div>
+        <ul class="try-list">
+          <li><strong>Your calm is the help.</strong> When young people in the Mentoring Moments Study were asked what helped most in a stressful moment, they rarely named advice. They talked about their mentor being there.</li>
+          <li><strong>It goes both ways.</strong> A young person’s mood was associated with how the mentor responded next, and the mentor’s response with the young person’s mood. If you catch yourself brushing something off, check how you are feeling first.</li>
+          <li><strong>Trust grows from showing up.</strong> The quality of the relationship, more than how long the match had lasted, was associated with how engaged young people were and how readily they accepted support.</li>
+        </ul>
       </div>
 
       <div class="result-section feedback">
@@ -783,7 +829,7 @@
       </div>
 
       <div class="footer">
-        Based on findings from the Mentoring Moments Study (University of Minnesota), a study of how mentors respond to young people's emotions.<br>
+        Based on findings from the Mentoring Moments Study (University of Minnesota), a study of how mentors respond to young people’s emotions.<br>
         Developed by Yunqi (Kay) He, PhD, YESS Lab, University of South Carolina, 2026.<br>
         <br>
         Questions? Contact <a href="mailto:yunqihe@sc.edu" style="color: var(--coral); text-decoration: none; font-style: normal; font-weight: 500;">yunqihe@sc.edu</a>.
@@ -797,60 +843,93 @@
 <script>
   // The quiz scenarios. Each option encodes [Reading axis, Responding axis]
   // Reading: R = Reader, F = Filter
+  // ['M','M'] = a response that adds the mentor's own worry or hurt (Magnify). It is counted
+  // separately and does not score on either dimension. Only the most stressful scenarios have one.
   // Responding: V = Validator, S = Solver
   const questions = [
     {
-      scenario: 'Your mentee shows up and says, <span class="scenario-quote">"I got a C on my history test. I\'m so stupid."</span>',
+      scenario: "Your mentee shows up and says, <span class=\"scenario-quote\">“I got a C on my history test. I’m so stupid.”</span>",
       options: [
-        { text: 'Whoa, that sounds really frustrating. What\'s going through your head right now?', code: ['R','V'] },
-        { text: 'You\'re not stupid. Let\'s look at what happened and make a plan for next time.', code: ['R','S'] },
-        { text: 'Hey, one test doesn\'t define you. You\'re great.', code: ['F','V'] },
-        { text: 'Let\'s not call ourselves names. What can we do differently next time?', code: ['F','S'] }
+        { text: "Whoa, that sounds really frustrating. What’s going through your head right now?", code: ['R','V'] },
+        { text: "Ugh, that’s a tough grade. Want to go over the test together and see what happened?", code: ['R','S'] },
+        { text: "Hey, one test doesn’t define you. You’re great.", code: ['F','V'] },
+        { text: "Okay, here’s the plan. Study a little every night this week, and I’ll quiz you next time.", code: ['F','S'] }
       ]
     },
     {
-      scenario: 'Your mentee throws a puzzle piece across the table. <span class="scenario-quote">"This is stupid. I\'m done."</span>',
+      scenario: "Your mentee throws a puzzle piece across the table. <span class=\"scenario-quote\">“This is stupid. I’m done.”</span>",
       options: [
-        { text: 'Looks like something\'s coming up for you. Want to take a breath and tell me?', code: ['R','V'] },
-        { text: 'Okay, let\'s pause. What part is frustrating, the puzzle or something else?', code: ['R','S'] },
-        { text: 'It\'s okay, we can stop. No big deal.', code: ['F','V'] },
-        { text: 'Hey, we don\'t throw things. Let\'s pick a different activity.', code: ['F','S'] }
+        { text: "You seem really frustrated. Want to take a breath and tell me what’s going on?", code: ['R','V'] },
+        { text: "That was frustrating, huh. Want to find the edge pieces together first?", code: ['R','S'] },
+        { text: "It’s okay, we can stop. No big deal.", code: ['F','V'] },
+        { text: "Hey, we don’t throw things. Let’s pick a different activity.", code: ['F','S'] }
       ]
     },
     {
-      scenario: 'Your mentee bursts in: <span class="scenario-quote">"I made the team!"</span>',
+      scenario: "Your mentee has a class presentation tomorrow. <span class=\"scenario-quote\">“I’m going to mess it up. Everyone will laugh at me.”</span>",
       options: [
-        { text: 'That\'s huge! How does it feel?', code: ['R','V'] },
-        { text: 'Amazing! What do you want to focus on now that you\'ve made it?', code: ['R','S'] },
-        { text: 'I knew you would. You\'re a star.', code: ['F','V'] },
-        { text: 'Awesome. Just remember to keep your grades up too.', code: ['F','S'] }
+        { text: "It makes sense to be nervous about that. What part worries you the most?", code: ['R','V'] },
+        { text: "That sounds scary. Want to run through the first part with me so you know how it starts?", code: ['R','S'] },
+        { text: "Don’t worry, you’ll be fine! It’s only a few minutes.", code: ['F','V'] },
+        { text: "Give me your notes. I’ll put them in order and show you how to say it.", code: ['F','S'] },
+        { text: "Tomorrow? Oh no, that’s so soon. Now I’m nervous for you!", code: ['M','M'] }
       ]
     },
     {
-      scenario: 'Your mentee starts crying when you say no to extending the session.',
+      scenario: "Your mentee bursts in: <span class=\"scenario-quote\">“I made the team!”</span>",
       options: [
-        { text: 'I can see this is really hard. What\'s making it feel that way?', code: ['R','V'] },
-        { text: 'I hear you. Let\'s figure out when we can meet next so you have something to look forward to.', code: ['R','S'] },
-        { text: 'Aw, don\'t cry. We\'ll see each other again soon.', code: ['F','V'] },
-        { text: 'Come on, it\'s just a session ending. We\'ll be back next week.', code: ['F','S'] }
+        { text: "That’s huge! How does it feel?", code: ['R','V'] },
+        { text: "Amazing! What do you want to focus on now that you’ve made it?", code: ['R','S'] },
+        { text: "I knew you would. You’re a star.", code: ['F','V'] },
+        { text: "Awesome. Just remember to keep your grades up too.", code: ['F','S'] }
       ]
     },
     {
-      scenario: 'You ask how school is. He shrugs: <span class="scenario-quote">"Fine."</span> His face says it isn\'t.',
+      scenario: "Your mentee starts crying when you say no to extending the session.",
       options: [
-        { text: 'Your face is saying something different. What\'s actually going on?', code: ['R','V'] },
-        { text: 'Fine doesn\'t sound very fine. What can we work on today?', code: ['R','S'] },
-        { text: 'Okay, just know I\'m here whenever you want to talk.', code: ['F','V'] },
-        { text: 'Alright, fine works. Let\'s get started.', code: ['F','S'] }
+        { text: "I can see this is really hard. What’s making it feel that way?", code: ['R','V'] },
+        { text: "I hear you. Let’s figure out when we can meet next so you have something to look forward to.", code: ['R','S'] },
+        { text: "Aw, don’t cry. We’ll see each other again soon.", code: ['F','V'] },
+        { text: "I know, but our time is up. Let’s get your things and I’ll walk you out.", code: ['F','S'] },
+        { text: "Oh no, please don’t cry. Now I feel terrible about leaving.", code: ['M','M'] }
       ]
     },
     {
-      scenario: 'Your mentee says, <span class="scenario-quote">"My best friend won\'t talk to me and I don\'t know why."</span>',
+      scenario: "You ask how school is. He shrugs: <span class=\"scenario-quote\">“Fine.”</span> His face says it isn’t.",
       options: [
-        { text: 'That sounds really painful. Tell me more.', code: ['R','V'] },
-        { text: 'That\'s hard. Want to talk through what might have happened, or would you rather do something fun today?', code: ['R','S'] },
-        { text: 'Friendships have ups and downs. You\'re a great friend, it\'ll work out.', code: ['F','V'] },
-        { text: 'Did something happen between you two? Sometimes we have to look at our part.', code: ['F','S'] }
+        { text: "Your face is saying something different. What’s actually going on?", code: ['R','V'] },
+        { text: "Sounds like something happened. Is it a class, a teacher, or something with friends?", code: ['R','S'] },
+        { text: "Okay, good! No news is good news.", code: ['F','V'] },
+        { text: "Alright, fine works. Let’s get started.", code: ['F','S'] }
+      ]
+    },
+    {
+      scenario: "You had to cancel last week. Today your mentee barely looks at you. <span class=\"scenario-quote\">“Whatever. You didn’t even care.”</span>",
+      options: [
+        { text: "You’re upset with me, and that makes sense. What was last week like for you?", code: ['R','V'] },
+        { text: "I’m sorry I missed it. What could we do today to make up for it?", code: ['R','S'] },
+        { text: "Of course I care! Come on, let’s not let one missed week ruin today.", code: ['F','V'] },
+        { text: "I told you why I couldn’t come. Let’s move on and get started.", code: ['F','S'] },
+        { text: "That really hurts to hear. I felt awful all week about cancelling on you.", code: ['M','M'] }
+      ]
+    },
+    {
+      scenario: "Your mentee says, <span class=\"scenario-quote\">“My best friend won’t talk to me and I don’t know why.”</span>",
+      options: [
+        { text: "That sounds really painful. Tell me more.", code: ['R','V'] },
+        { text: "That’s hard. Want to think through what might have happened and what you could do next?", code: ['R','S'] },
+        { text: "Friendships have ups and downs. You’re a great friend, it’ll work out.", code: ['F','V'] },
+        { text: "Here’s what I would do. Go up to them tomorrow and ask what’s wrong.", code: ['F','S'] },
+        { text: "Oh no, that’s awful. Losing a best friend is one of the hardest things there is.", code: ['M','M'] }
+      ]
+    },
+    {
+      scenario: "Your mentee, who is 15, did not get the summer job she wanted. She shrugs: <span class=\"scenario-quote\">“I don’t care. It was a dumb job anyway.”</span>",
+      options: [
+        { text: "You worked hard on that application. I wonder if part of you is disappointed.", code: ['R','V'] },
+        { text: "That stings. Want to look at what else is out there and pick one or two to try?", code: ['R','S'] },
+        { text: "Their loss! Something better will come along.", code: ['F','V'] },
+        { text: "You need to keep applying. Send out five more applications this week.", code: ['F','S'] }
       ]
     }
   ];
@@ -867,40 +946,64 @@
   const types = {
     'RV': {
       name: 'The Coach',
+      tryThis: [
+        '<strong>Steady yourself first.</strong> Take one slow breath before you respond. Young people in the study described feeling calmer when their mentor stayed calm, and some kept looking at their mentor just to keep going.',
+        '<strong>Ask, do not assume.</strong> Mentors and mentees often described the same moment differently. A simple “How was that for you?” tells you more than a guess.',
+        '<strong>Plan your own refill.</strong> Mentors described working hard to look calm while feeling stressed inside. Pick one person you can talk to after a hard session, such as your match support staff or another mentor.'
+      ],
+      voice: { quote: 'I was trying to be really conscious of not having it be about my emotions.', who: 'Study mentor' },
       tagline: 'You read the feeling. You stay with it. Then you teach.',
-      strength: 'You read your mentee\'s feelings as real, and you stay with them before moving on. Your mentees feel seen. You are doing the most emotionally demanding version of mentoring, which is also the version most consistently linked to youth growth in the research literature.',
+      strength: 'You read your mentee’s feelings as real, and you stay with them before moving on. Your mentees feel seen. You are doing the most emotionally demanding version of mentoring, which is also the version most consistently linked to youth growth in the research literature.',
       growth: 'Watch out for burnout. Coaching is real emotional labor. In interviews for the Mentoring Moments Study, mentors described the hidden effort of staying calm for their mentee while feeling stressed themselves. Make sure someone is coaching you too.',
       research: 'The Coach profile is built on a pattern in the Mentoring Moments Study. Mentors who were <strong>less likely to believe that children use emotions to get their way</strong>, and mentors who were <strong>more tuned in to their mentee</strong>, showed more supportive engagement and less taking over while helping their mentee through a stressful task. When mentors engaged this way, mentees asked for more support and stayed more involved.'
     },
     'RS': {
       name: 'The Builder',
+      tryThis: [
+        '<strong>Ask before you offer.</strong> Try “What do you want to do about it?” before you share your own idea. Your mentee’s plan is often the one they will follow.',
+        '<strong>Work it out side by side.</strong> Young people in the study said that working through a challenge together helped them feel less anxious. Doing it together mattered more than the solution.',
+        '<strong>Leave a pause.</strong> After your mentee names the feeling, wait a few seconds before the next step. Some mentors said staying quiet was the hardest and most useful thing they did.'
+      ],
+      voice: { quote: 'It made me less anxious when she was helping me.', who: 'Study youth' },
       tagline: 'You take the feeling seriously. Then you channel it into action.',
-      strength: 'You take your mentee\'s feelings seriously and you channel them into action. Your mentees learn that big feelings can lead somewhere productive, which is a skill they\'ll carry into adulthood.',
+      strength: 'You take your mentee’s feelings seriously and you channel them into action. Your mentees learn that big feelings can lead somewhere productive, which is a skill they’ll carry into adulthood.',
       growth: 'Watch out for moving to the plan before the feeling is fully heard. A few extra seconds of sitting with the emotion can change how the rest of the conversation lands.',
       research: 'The Builder profile reflects what the Mentoring Moments Study calls <strong>problem-focused responding</strong>: offering practical help and working the problem out together. It was one of three supportive ways of responding observed in the study, and mentees asked for more support from mentors who responded this way.'
     },
     'FV': {
       name: 'The Cheerleader',
-      tagline: 'Warmth first, always. Your mentee always knows you\'re in their corner.',
+      tryThis: [
+        '<strong>Trade “You’ll be fine!” for “I’m right here.”</strong> In the study, quick reassurance sometimes went along with more stress for the young person, not less. A quiet, steady presence was what they said helped.',
+        '<strong>Name what you notice.</strong> Try “You got quiet just now. What’s going on?” Mentors who paid attention to body language, voice, and energy were better able to adjust their support in the moment.',
+        '<strong>Let the feeling be real first.</strong> Hear it, then encourage. In the study, moments when a mentor played down a concern were associated with more negative feelings from the young person in the next minute.'
+      ],
+      voice: { quote: 'Him just being here.', who: 'Study youth, when asked what helped the most' },
+      tagline: 'Warmth first, always. Your mentee always knows you’re in their corner.',
       strength: 'Your mentee always knows you are in their corner. You lead with warmth, encouragement, and reassurance, and that consistency builds real safety in the relationship.',
-      growth: 'Watch out for reassuring the feeling away before your mentee has named it. Sometimes "you\'re great, don\'t worry" can land as "your feeling is wrong." The most powerful version of cheerleading is one that lets the feeling exist first.',
-      research: 'The Filter side of this profile connects to a common belief, that <strong>children sometimes use emotions to get their way</strong>. In the Mentoring Moments Study, it was the belief most strongly associated with how mentors behaved. Even when warmth is genuine, a filter that says "this feeling might not be real" can quietly limit the depth of support. The fix is small. Pause before reassuring.'
+      growth: 'Watch out for reassuring the feeling away before your mentee has named it. Sometimes “you’re great, don’t worry” can land as “your feeling is wrong.” The most powerful version of cheerleading is one that lets the feeling exist first.',
+      research: 'The Filter side of this profile connects to a common belief, that <strong>children sometimes use emotions to get their way</strong>. In the Mentoring Moments Study, it was the belief most strongly associated with how mentors behaved. Even when warmth is genuine, a filter that says “this feeling might not be real” can quietly limit the depth of support. The fix is small. Pause before reassuring.'
     },
     'FS': {
       name: 'The Fixer',
+      tryThis: [
+        '<strong>Hold the fix for one beat.</strong> Ask “How are you feeling about this?” before the plan. In the study, moments when a mentor took over were associated with young people asking for less help in the next minute.',
+        '<strong>Let them lead the plan.</strong> Try “What’s your first idea?” and build from there. Many mentors were surprised by how well their mentee handled the challenge.',
+        '<strong>Read before you redirect.</strong> Look at posture, voice, and energy before you correct or move on. Noticing a change is the first step to responding well.'
+      ],
+      voice: { quote: 'I am just a support. I am a backup singer. She is the star.', who: 'Study mentor' },
       tagline: 'High standards, ready plan. You take your mentee seriously.',
       strength: 'You bring structure, standards, and a plan. Your mentees know you take them seriously and that you expect things from them. That belief in their capacity is itself a form of love.',
-      growth: 'Watch out for skipping past the emotion to get to the solution. In the Mentoring Moments Study, mentees sought more support and stayed more engaged when mentors engaged with them and their feelings first. The emotion isn\'t in the way of the work. It\'s part of the work.',
-      research: 'In the Mentoring Moments Study, <strong>taking over</strong>, such as doing the task for the mentee or steering too firmly, was associated with mentees pulling back rather than reaching out. The good news is that this behavior was closely tied to what mentors believe about children\'s emotions, and beliefs can shift with training and reflection.'
+      growth: 'Watch out for skipping past the emotion to get to the solution. In the Mentoring Moments Study, mentees sought more support and stayed more engaged when mentors engaged with them and their feelings first. The emotion isn’t in the way of the work. It’s part of the work.',
+      research: 'In the Mentoring Moments Study, <strong>taking over</strong>, such as doing the task for the mentee or steering too firmly, was associated with mentees pulling back rather than reaching out. The good news is that this behavior was closely tied to what mentors believe about children’s emotions, and beliefs can shift with training and reflection.'
     }
   };
 
-  // Blends. When a dimension is close (4 to 2) or even (3 to 3), the result also names the
+  // Blends. When a dimension is close or even, the result also names the
   // neighboring type and adds one suggestion. The four types and their profiles stay the same.
   const blends = {
     'RV': {
       responding: { to: 'RS', tip: 'In some moments you move from the feeling to a plan. That works best when the feeling has been heard first, which is already your habit.' },
-      reading:    { to: 'FV', tip: 'In some moments you reach for reassurance. Try naming the feeling first, so the encouragement lands as support and not as "don\'t feel that way."' }
+      reading:    { to: 'FV', tip: 'In some moments you reach for reassurance. Try naming the feeling first, so the encouragement lands as support and not as “don’t feel that way.”' }
     },
     'RS': {
       responding: { to: 'RV', tip: 'In some moments you stay with the feeling instead of moving to a plan. Notice when you do that, because those extra seconds can change how the rest of the conversation lands.' },
@@ -917,17 +1020,19 @@
   };
 
   // Returns null for a clear type, or { label, note, tip } for a close or even result.
+  // Each dimension is: even (same count), almost even (under 60%), leaning (under 75%), or clear.
   function describeBlend(code, R, F, V, S) {
     const total = R + F;
+    const level = (a, b) => { const share = Math.max(a, b) / (a + b); return a === b ? 0 : share < 0.6 ? 1 : share < 0.75 ? 2 : 3; };
     const axes = [
-      { key: 'reading',    margin: Math.abs(R - F), main: code[0] === 'R' ? ['Reader', R] : ['Filter', F], other: code[0] === 'R' ? ['Filter', F] : ['Reader', R] },
-      { key: 'responding', margin: Math.abs(V - S), main: code[1] === 'V' ? ['Validator', V] : ['Solver', S], other: code[1] === 'V' ? ['Solver', S] : ['Validator', V] }
+      { key: 'reading',    level: level(R, F), main: code[0] === 'R' ? ['Reader', R] : ['Filter', F], other: code[0] === 'R' ? ['Filter', F] : ['Reader', R] },
+      { key: 'responding', level: level(V, S), main: code[1] === 'V' ? ['Validator', V] : ['Solver', S], other: code[1] === 'V' ? ['Solver', S] : ['Validator', V] }
     ];
-    const close = axes.filter(a => a.margin <= 2);
+    const close = axes.filter(a => a.level < 3);
     if (!close.length) return null;
 
     const own = types[code].name;
-    if (close.length === 2 && close[0].margin === 0 && close[1].margin === 0) {
+    if (close.length === 2 && close[0].level === 0 && close[1].level === 0) {
       return {
         label: 'An even blend',
         note: `Your answers split evenly on both dimensions, so no single type stands out. ${own} is shown as a starting point, and the other three profiles may describe you just as well.`,
@@ -935,19 +1040,20 @@
       };
     }
 
-    const least = Math.min(...close.map(a => a.margin));
-    const picked = close.filter(a => a.margin === least);
+    const least = Math.min(...close.map(a => a.level));
+    const picked = close.filter(a => a.level === least);
     const names = picked.map(a => types[blends[code][a.key].to].name);
     const nameList = names.join(' and ');
+    const verb = names.length > 1 ? 'describe' : 'describes';
     const counts = picked.map(a => least === 0
       ? `${a.main[0]} and ${a.other[0]} responses in ${a.main[1]} scenarios each`
       : `${a.main[0]} responses in ${a.main[1]} of ${total} scenarios and ${a.other[0]} responses in ${a.other[1]}`
     ).join(', and ');
     return {
-      label: (least === 0 ? 'Evenly split with ' : 'Leaning toward ') + nameList,
-      note: least === 0
-        ? `You chose ${counts}, so ${nameList} ${names.length > 1 ? 'describe' : 'describes'} you about as well as ${own}.`
-        : `You chose ${counts}, so you also show some of ${nameList}.`,
+      label: ['Evenly split with ', 'Almost evenly split with ', 'Leaning toward '][least] + nameList,
+      note: least === 0 ? `You chose ${counts}, so ${nameList} ${verb} you about as well as ${own}.`
+          : least === 1 ? `You chose ${counts}, so ${nameList} ${verb} you almost as well as ${own}.`
+          : `You chose ${counts}, so you also show some of ${nameList}.`,
       tip: picked.map(a => blends[code][a.key].tip).join(' ')
     };
   }
@@ -958,7 +1064,7 @@
 
   // Feedback survey (Qualtrics, published 12/6/2026).
   const SURVEY_URL = 'https://umn.qualtrics.com/jfe/form/SV_9u9M5CsRpvRV6Ki';
-  const APP_VERSION = '2';
+  const APP_VERSION = '3';
   // Open the app with ?src=summit2027 (or any label) to tag where responses come from.
   const SOURCE = (new URLSearchParams(window.location.search).get('src') || 'web').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 30);
 
@@ -982,6 +1088,7 @@
   function showQuestion() {
     const q = questions[currentQ];
     document.getElementById('qNum').textContent = currentQ + 1;
+    document.getElementById('qTotal').textContent = questions.length;
     const pct = Math.round(((currentQ + 1) / questions.length) * 100);
     document.getElementById('qPercent').textContent = pct + '%';
     document.getElementById('progressFill').style.width = pct + '%';
@@ -989,7 +1096,7 @@
 
     const optionsEl = document.getElementById('options');
     optionsEl.innerHTML = '';
-    const letters = ['a', 'b', 'c', 'd'];
+    const letters = ['a', 'b', 'c', 'd', 'e'];
     orders[currentQ].forEach((optIdx, pos) => {
       const opt = q.options[optIdx];
       const btn = document.createElement('button');
@@ -1031,14 +1138,15 @@
 
   function showResult() {
     // Tally axis scores
-    let R = 0, F = 0, V = 0, S = 0;
+    let R = 0, F = 0, V = 0, S = 0, M = 0;
     answers.forEach((ansIdx, qIdx) => {
       const code = questions[qIdx].options[ansIdx].code;
+      if (code[0] === 'M') { M++; return; }
       if (code[0] === 'R') R++; else F++;
       if (code[1] === 'V') V++; else S++;
     });
 
-    const total = answers.length;
+    const total = R + F;   // scenarios answered on the two dimensions
     const readingLetter = R >= F ? 'R' : 'F';
     const respondingLetter = V >= S ? 'V' : 'S';
     const code = readingLetter + respondingLetter;
@@ -1077,9 +1185,18 @@
     document.getElementById('blendNote').textContent = blend ? blend.note : '';
     document.getElementById('blendTip').textContent = blend ? blend.tip : '';
     document.getElementById('blendTip').style.display = blend && blend.tip ? 'block' : 'none';
+
+    // Staying steady: shown only when a worry-adding response was chosen at least once.
+    const steadyOf = questions.filter(q => q.options.some(o => o.code[0] === 'M')).length;
+    document.getElementById('steadySection').style.display = M > 0 ? 'block' : 'none';
+    document.getElementById('steadyNote').textContent = M > 0
+      ? `In ${M} of the ${steadyOf} most stressful scenarios, you chose a response that brings in your own worry or hurt. That usually comes from caring. In the Mentoring Moments Study, young people described drawing on their mentor’s calm, and a mentor’s visible worry sometimes went along with more stress for the young person. Next time, try one slow breath and a simple “I’m right here” before you say how you feel.`
+      : '';
     document.getElementById('resultStrength').textContent = profile.strength;
     document.getElementById('resultGrowth').textContent = profile.growth;
     document.getElementById('resultResearch').innerHTML = profile.research;
+    document.getElementById('resultTry').innerHTML = profile.tryThis.map(t => '<li>' + t + '</li>').join('');
+    document.getElementById('resultVoice').innerHTML = '\u201C' + profile.voice.quote + '\u201D<span>' + profile.voice.who + ', Mentoring Moments Study</span>';
 
     // Animate score bars
     const rPct = Math.round((R / total) * 100);
@@ -1118,7 +1235,7 @@
 
     // Feedback survey link carries the type and scores, nothing that identifies the person.
     document.getElementById('feedbackLink').href =
-      `${SURVEY_URL}?type=${code}&r=${R}&v=${V}&src=${SOURCE}&ver=${APP_VERSION}`;
+      `${SURVEY_URL}?type=${code}&r=${R}&v=${V}&m=${M}&src=${SOURCE}&ver=${APP_VERSION}`;
 
     // Stash for sharing
     window._lastResult = { code, profile, blend };
@@ -1127,7 +1244,7 @@
   function shareResult() {
     const r = window._lastResult;
     if (!r) return;
-    const text = `I'm ${r.code}: ${r.profile.name}${r.blend ? ' (' + r.blend.label.charAt(0).toLowerCase() + r.blend.label.slice(1) + ')' : ''}.\n\n${r.profile.tagline}\n\nFrom the Mentor Behavior Type Indicator, based on the Mentoring Moments Study.`;
+    const text = `I’m ${r.code}: ${r.profile.name}${r.blend ? ' (' + r.blend.label.charAt(0).toLowerCase() + r.blend.label.slice(1) + ')' : ''}.\n\n${r.profile.tagline}\n\nFrom the Mentor Behavior Type Indicator, based on the Mentoring Moments Study.`;
 
     if (navigator.clipboard) {
       navigator.clipboard.writeText(text).then(() => {
@@ -1144,6 +1261,7 @@
     document.getElementById('result').classList.remove('active');
     document.getElementById('resultLeaning').textContent = '';
     document.getElementById('blendSection').style.display = 'none';
+    document.getElementById('steadySection').style.display = 'none';
     document.querySelectorAll('.score-poles span').forEach(el => el.classList.remove('active'));
     document.getElementById('rfFill').style.width = '0%';
     document.getElementById('vsFill').style.width = '0%';
