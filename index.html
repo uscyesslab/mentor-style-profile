@@ -627,27 +627,6 @@
     color: var(--navy-light);
   }
 
-  /* Toast */
-  .toast {
-    position: fixed;
-    bottom: 32px;
-    left: 50%;
-    transform: translateX(-50%) translateY(120px);
-    background: var(--navy);
-    color: var(--cream-light);
-    padding: 14px 28px;
-    border-radius: 2px;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.85rem;
-    font-weight: 500;
-    box-shadow: var(--shadow-lg);
-    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    z-index: 100;
-    letter-spacing: 0.03em;
-  }
-
-  .toast.show { transform: translateX(-50%) translateY(0); }
-
   /* Animations */
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(20px); }
@@ -670,6 +649,67 @@
     .scores { grid-template-columns: 1fr; }
     .scenario { font-size: 1.25rem; }
     .result-section { padding: 24px 20px; }
+  }
+
+  .save-hint {
+    text-align: center;
+    margin-top: 14px;
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: var(--navy-light);
+  }
+  .print-header { display: none; }
+
+  /* Save as PDF: a clean two-page layout of the result */
+  @media print {
+    @page { margin: 12mm 14mm; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; animation: none !important; transition: none !important; }
+    body { background: #fff; background-image: none; min-height: 0; overflow: visible; }
+    .grain, .actions, .save-hint, .result-section.feedback, .character-glow { display: none !important; }
+    .container { max-width: none; padding: 0; }
+    .print-header {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Inter', sans-serif;
+      font-size: 8pt;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal);
+      border-bottom: 1px solid var(--cream-dark);
+      padding-bottom: 5pt;
+      margin-bottom: 10pt;
+    }
+    .result-header { margin-bottom: 11pt; }
+    .character { width: 36%; margin-bottom: 8pt; }
+    .result-portrait { box-shadow: none; border-radius: 12px; }
+    .result-eyebrow { margin-bottom: 4pt; }
+    .result-code { font-size: 34pt; background: none; -webkit-text-fill-color: var(--navy); color: var(--navy); margin-bottom: 2pt; }
+    .result-name { font-size: 17pt; margin-bottom: 6pt; }
+    .result-leaning { margin: 0 0 8pt; font-size: 8pt; }
+    .result-tagline { font-size: 11pt; max-width: none; }
+    .scores { grid-template-columns: 1fr 1fr; gap: 10pt; margin-bottom: 8pt; }
+    .score-bar { padding: 8pt 12pt; }
+    .score-bar, .result-section {
+      box-shadow: none;
+      border-top: 1px solid var(--cream-dark);
+      border-right: 1px solid var(--cream-dark);
+      border-bottom: 1px solid var(--cream-dark);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .score-bar { border-left: 1px solid var(--cream-dark); }
+    .result-section { padding: 9pt 13pt; margin-bottom: 7pt; }
+    .section-label { margin-bottom: 5pt; font-size: 7.5pt; }
+    .section-content, .try-list li { font-size: 10pt; line-height: 1.42; }
+    .try-list li + li { margin-top: 4pt; }
+    .voice { font-size: 9.5pt; margin-top: 7pt; padding-top: 6pt; }
+    .result-section.research { background: var(--cream-light); color: var(--navy); }
+    .result-section.research .section-content,
+    .result-section.research .section-content strong { color: var(--navy); }
+    .footer { margin-top: 10pt; padding-top: 7pt; font-size: 8pt; break-inside: avoid; page-break-inside: avoid; }
+    .footer a { color: var(--navy) !important; }
   }
 </style>
 </head>
@@ -734,6 +774,7 @@
 
     <!-- RESULT -->
     <section class="result" id="result">
+      <div class="print-header"><span>Mentor Behavior Type Indicator</span><span id="printDate"></span></div>
       <div class="result-header">
         <div class="character">
           <div class="character-glow"></div>
@@ -824,9 +865,10 @@
       </div>
 
       <div class="actions">
-        <button class="action-btn primary" onclick="shareResult()">Copy My Result</button>
+        <button class="action-btn primary" onclick="savePdf()">Save as PDF</button>
         <button class="action-btn" onclick="restartQuiz()">Take it Again</button>
       </div>
+      <p class="save-hint">In the print window that opens, choose “Save as PDF.”</p>
 
       <div class="footer">
         Based on findings from the Mentoring Moments Study (University of Minnesota), a study of how mentors respond to young people’s emotions.<br>
@@ -837,8 +879,6 @@
     </section>
 
   </div>
-
-  <div class="toast" id="toast">Result copied to clipboard</div>
 
 <script>
   // The quiz scenarios. Each option encodes [Reading axis, Responding axis]
@@ -1064,7 +1104,7 @@
 
   // Feedback survey (Qualtrics, published 12/6/2026).
   const SURVEY_URL = 'https://umn.qualtrics.com/jfe/form/SV_9u9M5CsRpvRV6Ki';
-  const APP_VERSION = '3';
+  const APP_VERSION = '4';
   // Open the app with ?src=summit2027 (or any label) to tag where responses come from.
   const SOURCE = (new URLSearchParams(window.location.search).get('src') || 'web').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 30);
 
@@ -1237,22 +1277,21 @@
     document.getElementById('feedbackLink').href =
       `${SURVEY_URL}?type=${code}&r=${R}&v=${V}&m=${M}&src=${SOURCE}&ver=${APP_VERSION}`;
 
-    // Stash for sharing
+    // Stash for the PDF file name
     window._lastResult = { code, profile, blend };
   }
 
-  function shareResult() {
+  // Opens the browser's print window with the print layout below. Nothing is sent anywhere.
+  function savePdf() {
     const r = window._lastResult;
     if (!r) return;
-    const text = `I’m ${r.code}: ${r.profile.name}${r.blend ? ' (' + r.blend.label.charAt(0).toLowerCase() + r.blend.label.slice(1) + ')' : ''}.\n\n${r.profile.tagline}\n\nFrom the Mentor Behavior Type Indicator, based on the Mentoring Moments Study.`;
-
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(text).then(() => {
-        const t = document.getElementById('toast');
-        t.classList.add('show');
-        setTimeout(() => t.classList.remove('show'), 2400);
-      });
-    }
+    const oldTitle = document.title;
+    document.title = `Mentor Behavior Type Indicator - ${r.code} ${r.profile.name}`;   // suggested file name
+    document.getElementById('printDate').textContent =
+      new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+    const restore = () => { document.title = oldTitle; window.removeEventListener('afterprint', restore); };
+    window.addEventListener('afterprint', restore);
+    window.print();
   }
 
   function restartQuiz() {
