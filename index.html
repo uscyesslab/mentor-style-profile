@@ -428,6 +428,11 @@
   .result-section.blend { border-left-color: var(--coral); }
   .result-section.blend .section-label { color: var(--coral); }
   .result-section.blend .section-content + .section-content { margin-top: 12px; }
+  .result-section.also { border-left-color: var(--coral); }
+  .result-section.also .section-label { color: var(--coral); }
+  .result-section.also .section-content + .section-content,
+  .result-section.also .section-content + .try-list { margin-top: 12px; }
+  .result-section.also #alsoBody { margin-top: 12px; }
 
   .result-section.try { border-left-color: var(--navy); }
   .result-section.try .section-label { color: var(--navy); }
@@ -844,6 +849,12 @@
         <p class="voice" id="resultVoice"></p>
       </div>
 
+      <div class="result-section also" id="alsoSection" style="display: none;">
+        <div class="section-label" id="alsoLabel"></div>
+        <p class="section-content" id="alsoIntro"></p>
+        <div id="alsoBody"></div>
+      </div>
+
       <div class="result-section research">
         <div class="section-label">From the research</div>
         <p class="section-content" id="resultResearch"></p>
@@ -1059,7 +1070,14 @@
     }
   };
 
-  // Returns null for a clear type, or { label, note, tip } for a close or even result.
+  // Tips for an even split on one dimension. Ties go to Reader and Validator, so these depend on the dimension only.
+  const evenTips = {
+    reading:    'Your answers took the feeling in as often as they moved past it. Notice which kinds of moments bring out each one.',
+    responding: 'Your answers stayed with the feeling as often as they moved to a plan. Notice which kinds of moments bring out each one.'
+  };
+
+  // Returns null for a clear type, or { label, note, tip, also } for a close or even result.
+  // also lists the other types that fit about as well (even splits only).
   // Each dimension is: even (same count), almost even (under 60%), leaning (under 75%), or clear.
   function describeBlend(code, R, F, V, S) {
     const total = R + F;
@@ -1076,7 +1094,8 @@
       return {
         label: 'An even blend',
         note: `Your answers split evenly on both dimensions, so no single type stands out. ${own} is shown as a starting point, and the other three profiles may describe you just as well.`,
-        tip: ''
+        tip: 'Notice which kinds of moments bring out each side of you.',
+        also: Object.keys(types).filter(c => c !== code)
       };
     }
 
@@ -1094,7 +1113,8 @@
       note: least === 0 ? `You chose ${counts}, so ${nameList} ${verb} you about as well as ${own}.`
           : least === 1 ? `You chose ${counts}, so ${nameList} ${verb} you almost as well as ${own}.`
           : `You chose ${counts}, so you also show some of ${nameList}.`,
-      tip: picked.map(a => blends[code][a.key].tip).join(' ')
+      tip: picked.map(a => least === 0 ? evenTips[a.key] : blends[code][a.key].tip).join(' '),
+      also: least === 0 ? picked.map(a => blends[code][a.key].to) : []
     };
   }
 
@@ -1104,7 +1124,7 @@
 
   // Feedback survey (Qualtrics, published 12/6/2026).
   const SURVEY_URL = 'https://umn.qualtrics.com/jfe/form/SV_9u9M5CsRpvRV6Ki';
-  const APP_VERSION = '4';
+  const APP_VERSION = '5';
   // Open the app with ?src=summit2027 (or any label) to tag where responses come from.
   const SOURCE = (new URLSearchParams(window.location.search).get('src') || 'web').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 30);
 
@@ -1226,6 +1246,22 @@
     document.getElementById('blendTip').textContent = blend ? blend.tip : '';
     document.getElementById('blendTip').style.display = blend && blend.tip ? 'block' : 'none';
 
+    // Even splits: also show advice from the type or types that fit about as well.
+    const also = blend && blend.also ? blend.also : [];
+    document.getElementById('alsoSection').style.display = also.length ? 'block' : 'none';
+    if (also.length === 1) {
+      const other = types[also[0]];
+      document.getElementById('alsoLabel').textContent = 'Also for you: ' + other.name;
+      document.getElementById('alsoIntro').textContent = `${other.name} describes you about as well as ${profile.name}, so its advice is for you too.`;
+      document.getElementById('alsoBody').innerHTML = '<p class="section-content">' + other.growth + '</p>' +
+        '<ul class="try-list">' + other.tryThis.map(t => '<li>' + t + '</li>').join('') + '</ul>';
+    } else if (also.length > 1) {
+      document.getElementById('alsoLabel').textContent = 'From the other three types';
+      document.getElementById('alsoIntro').textContent = 'No single type stands out, so here is what each of the other profiles looks out for.';
+      document.getElementById('alsoBody').innerHTML = also.map(c =>
+        '<p class="section-content"><strong>' + types[c].name + '.</strong> ' + types[c].growth + '</p>').join('');
+    }
+
     // Staying steady: shown only when a worry-adding response was chosen at least once.
     const steadyOf = questions.filter(q => q.options.some(o => o.code[0] === 'M')).length;
     document.getElementById('steadySection').style.display = M > 0 ? 'block' : 'none';
@@ -1301,6 +1337,7 @@
     document.getElementById('resultLeaning').textContent = '';
     document.getElementById('blendSection').style.display = 'none';
     document.getElementById('steadySection').style.display = 'none';
+    document.getElementById('alsoSection').style.display = 'none';
     document.querySelectorAll('.score-poles span').forEach(el => el.classList.remove('active'));
     document.getElementById('rfFill').style.width = '0%';
     document.getElementById('vsFill').style.width = '0%';
