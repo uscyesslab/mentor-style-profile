@@ -773,7 +773,7 @@
 
       <div class="nav">
         <button class="back-btn" id="backBtn" onclick="goBack()">← Back</button>
-        <span style="font-family: 'Fraunces', Georgia, serif; font-style: italic; color: var(--navy-light); font-size: 0.85rem;" id="hint">Pick the one closest to what you’d actually do</span>
+        <span style="font-family: 'Fraunces', Georgia, serif; font-style: italic; color: var(--navy-light); font-size: 0.85rem;" id="hint">Pick the one closest to what you’d say first</span>
       </div>
     </section>
 
@@ -833,6 +833,11 @@
         <p class="section-content" id="steadyNote"></p>
       </div>
 
+      <div class="result-section watch" id="ruleSection" style="display: none;">
+        <div class="section-label">Feeling first, then the rule</div>
+        <p class="section-content" id="ruleNote"></p>
+      </div>
+
       <div class="result-section">
         <div class="section-label">Your strength</div>
         <p class="section-content" id="resultStrength"></p>
@@ -866,6 +871,7 @@
           <li><strong>Your calm is the help.</strong> When young people in the Mentoring Moments Study were asked what helped most in a stressful moment, they rarely named advice. They talked about their mentor being there.</li>
           <li><strong>It goes both ways.</strong> A young person’s mood was associated with how the mentor responded next, and the mentor’s response with the young person’s mood. If you catch yourself brushing something off, check how you are feeling first.</li>
           <li><strong>Trust grows from showing up.</strong> The quality of the relationship, more than how long the match had lasted, was associated with how engaged young people were and how readily they accepted support.</li>
+          <li><strong>How you say it counts.</strong> Turning toward your mentee, keeping eye contact, nodding along, and hearing them out in a patient, respectful tone are part of the help. In the Mentoring Moments Study, this kind of engaged listening was associated with young people asking for more support, showing more positive feelings, and staying more involved.</li>
         </ul>
       </div>
 
@@ -901,7 +907,7 @@
     {
       scenario: "Your mentee shows up and says, <span class=\"scenario-quote\">“I got a C on my history test. I’m so stupid.”</span>",
       options: [
-        { text: "Whoa, that sounds really frustrating. What’s going through your head right now?", code: ['R','V'] },
+        { text: "Ouch. Sounds like that grade really got to you.", code: ['R','V'] },
         { text: "Ugh, that’s a tough grade. Want to go over the test together and see what happened?", code: ['R','S'] },
         { text: "Hey, one test doesn’t define you. You’re great.", code: ['F','V'] },
         { text: "Okay, here’s the plan. Study a little every night this week, and I’ll quiz you next time.", code: ['F','S'] }
@@ -913,7 +919,7 @@
         { text: "You seem really frustrated. Want to take a breath and tell me what’s going on?", code: ['R','V'] },
         { text: "That was frustrating, huh. Want to find the edge pieces together first?", code: ['R','S'] },
         { text: "It’s okay, we can stop. No big deal.", code: ['F','V'] },
-        { text: "Hey, we don’t throw things. Let’s pick a different activity.", code: ['F','S'] }
+        { text: "Hey, we don’t throw things. Let’s pick a different activity.", code: ['F','S'], pun: true }
       ]
     },
     {
@@ -922,7 +928,7 @@
         { text: "It makes sense to be nervous about that. What part worries you the most?", code: ['R','V'] },
         { text: "That sounds scary. Want to run through the first part with me so you know how it starts?", code: ['R','S'] },
         { text: "Don’t worry, you’ll be fine! It’s only a few minutes.", code: ['F','V'] },
-        { text: "Give me your notes. I’ll put them in order and show you how to say it.", code: ['F','S'] },
+        { text: "Let me help. Hand me your notes and I’ll put them in order for you. That part is tricky.", code: ['F','S'] },
         { text: "Tomorrow? Oh no, that’s so soon. Now I’m nervous for you!", code: ['M','M'] }
       ]
     },
@@ -932,13 +938,13 @@
         { text: "That’s huge! How does it feel?", code: ['R','V'] },
         { text: "Amazing! What do you want to focus on now that you’ve made it?", code: ['R','S'] },
         { text: "I knew you would. You’re a star.", code: ['F','V'] },
-        { text: "Awesome. Just remember to keep your grades up too.", code: ['F','S'] }
+        { text: "Awesome! Now let’s make sure your grades stay up so you can keep your spot.", code: ['F','S'] }
       ]
     },
     {
       scenario: "Your mentee starts crying when you say no to extending the session.",
       options: [
-        { text: "I can see this is really hard. What’s making it feel that way?", code: ['R','V'] },
+        { text: "Saying goodbye is hard. I’ll sit with you for a minute before we go.", code: ['R','V'] },
         { text: "I hear you. Let’s figure out when we can meet next so you have something to look forward to.", code: ['R','S'] },
         { text: "Aw, don’t cry. We’ll see each other again soon.", code: ['F','V'] },
         { text: "I know, but our time is up. Let’s get your things and I’ll walk you out.", code: ['F','S'] },
@@ -948,10 +954,10 @@
     {
       scenario: "You ask how school is. He shrugs: <span class=\"scenario-quote\">“Fine.”</span> His face says it isn’t.",
       options: [
-        { text: "Your face is saying something different. What’s actually going on?", code: ['R','V'] },
+        { text: "Hmm. That didn’t sound like a good ‘fine.’ I’m here if you want to talk about it.", code: ['R','V'] },
         { text: "Sounds like something happened. Is it a class, a teacher, or something with friends?", code: ['R','S'] },
         { text: "Okay, good! No news is good news.", code: ['F','V'] },
-        { text: "Alright, fine works. Let’s get started.", code: ['F','S'] }
+        { text: "Fine is good. Let’s jump in, I’ve got something fun planned for today.", code: ['F','S'] }
       ]
     },
     {
@@ -960,14 +966,14 @@
         { text: "You’re upset with me, and that makes sense. What was last week like for you?", code: ['R','V'] },
         { text: "I’m sorry I missed it. What could we do today to make up for it?", code: ['R','S'] },
         { text: "Of course I care! Come on, let’s not let one missed week ruin today.", code: ['F','V'] },
-        { text: "I told you why I couldn’t come. Let’s move on and get started.", code: ['F','S'] },
+        { text: "That’s not fair. You know I had a good reason. Let’s not waste today being mad about last week.", code: ['F','S'], pun: true },
         { text: "That really hurts to hear. I felt awful all week about cancelling on you.", code: ['M','M'] }
       ]
     },
     {
       scenario: "Your mentee says, <span class=\"scenario-quote\">“My best friend won’t talk to me and I don’t know why.”</span>",
       options: [
-        { text: "That sounds really painful. Tell me more.", code: ['R','V'] },
+        { text: "That hurts. And not knowing why sounds like the hardest part.", code: ['R','V'] },
         { text: "That’s hard. Want to think through what might have happened and what you could do next?", code: ['R','S'] },
         { text: "Friendships have ups and downs. You’re a great friend, it’ll work out.", code: ['F','V'] },
         { text: "Here’s what I would do. Go up to them tomorrow and ask what’s wrong.", code: ['F','S'] },
@@ -980,7 +986,7 @@
         { text: "You worked hard on that application. I wonder if part of you is disappointed.", code: ['R','V'] },
         { text: "That stings. Want to look at what else is out there and pick one or two to try?", code: ['R','S'] },
         { text: "Their loss! Something better will come along.", code: ['F','V'] },
-        { text: "You need to keep applying. Send out five more applications this week.", code: ['F','S'] }
+        { text: "Don’t let it stop you. You need to keep applying. Send out five more this week.", code: ['F','S'] }
       ]
     }
   ];
@@ -1124,7 +1130,7 @@
 
   // Feedback survey (Qualtrics, published 12/6/2026).
   const SURVEY_URL = 'https://umn.qualtrics.com/jfe/form/SV_9u9M5CsRpvRV6Ki';
-  const APP_VERSION = '5';
+  const APP_VERSION = '6';
   // Open the app with ?src=summit2027 (or any label) to tag where responses come from.
   const SOURCE = (new URLSearchParams(window.location.search).get('src') || 'web').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 30);
 
@@ -1198,9 +1204,10 @@
 
   function showResult() {
     // Tally axis scores
-    let R = 0, F = 0, V = 0, S = 0, M = 0;
+    let R = 0, F = 0, V = 0, S = 0, M = 0, P = 0;
     answers.forEach((ansIdx, qIdx) => {
       const code = questions[qIdx].options[ansIdx].code;
+      if (questions[qIdx].options[ansIdx].pun) P++;
       if (code[0] === 'M') { M++; return; }
       if (code[0] === 'R') R++; else F++;
       if (code[1] === 'V') V++; else S++;
@@ -1267,6 +1274,13 @@
     document.getElementById('steadySection').style.display = M > 0 ? 'block' : 'none';
     document.getElementById('steadyNote').textContent = M > 0
       ? `In ${M} of the ${steadyOf} most stressful scenarios, you chose a response that brings in your own worry or hurt. That usually comes from caring. In the Mentoring Moments Study, young people described drawing on their mentor’s calm, and a mentor’s visible worry sometimes went along with more stress for the young person. Next time, try one slow breath and a simple “I’m right here” before you say how you feel.`
+      : '';
+    // Feeling first, then the rule: shown only when a disapproving or disputing response was chosen at least once.
+    // These answers still count toward Filter and Solver.
+    const ruleOf = questions.filter(q => q.options.some(o => o.pun)).length;
+    document.getElementById('ruleSection').style.display = P > 0 ? 'block' : 'none';
+    document.getElementById('ruleNote').textContent = P > 0
+      ? `In ${P} of the ${ruleOf} scenarios where your mentee’s feeling came out as anger, you chose a response that disapproves of how the feeling was shown or argues with it. Rules and reasons matter, and holding them usually comes from caring. In the Mentoring Moments Study, moments when a mentor met a feeling with disapproval, blame, or arguing were associated with the young person asking for less support in the next minute. Next time, try naming the feeling first, such as “You’re really frustrated,” and then hold the rule or give your reason.`
       : '';
     document.getElementById('resultStrength').textContent = profile.strength;
     document.getElementById('resultGrowth').textContent = profile.growth;
@@ -1337,6 +1351,7 @@
     document.getElementById('resultLeaning').textContent = '';
     document.getElementById('blendSection').style.display = 'none';
     document.getElementById('steadySection').style.display = 'none';
+    document.getElementById('ruleSection').style.display = 'none';
     document.getElementById('alsoSection').style.display = 'none';
     document.querySelectorAll('.score-poles span').forEach(el => el.classList.remove('active'));
     document.getElementById('rfFill').style.width = '0%';
